@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { CarFront, Compass, ExternalLink, MapPin, Moon, Route, TentTree, Waves } from 'lucide-react';
+import { CarFront, Compass, ExternalLink, MapPin, Moon, Route, Waves } from 'lucide-react';
 
 type TripId = 'jervis' | 'port' | 'phuket';
 type Section = 'Allotjament' | 'Transport' | 'Itinerari' | 'Activitats';
