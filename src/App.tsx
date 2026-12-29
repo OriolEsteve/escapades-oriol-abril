@@ -45,14 +45,15 @@ function RealRouteMap({ places, center, zoom = 12 }: { places: MapPlace[]; cente
         .addTo(map).bindTooltip(place.name, { direction: 'top', offset: [0, -7] });
       return [place.lat, place.lng] as [number, number];
     });
-    L.polyline(points, { color: '#426b50', weight: 4, opacity: .9, dashArray: '7 8', lineCap: 'round' }).addTo(map);
-    map.fitBounds(L.latLngBounds(points).pad(.18));
+    if (points.length > 1) map.fitBounds(L.latLngBounds(points).pad(.2));
+    else if (points.length === 1) map.setView(points[0], zoom);
     const resize = () => map.invalidateSize();
     window.setTimeout(resize, 120);
     return () => map.remove();
   }, [places, center, zoom]);
-  return <div className="real-route-map" ref={mapElement} role="img" aria-label={`Mapa real amb les parades: ${places.map(p => p.name).join(', ')}`} />;
+  return <div className="real-route-map" ref={mapElement} role="img" aria-label={`Mapa amb els punts d’interès: ${places.map(p => p.name).join(', ')}`} />;
 }
+
 function RouteOverview() {
   const places: MapPlace[] = [
     { name: 'Huskisson', lat: -35.0408, lng: 150.6728 },
@@ -63,10 +64,24 @@ function RouteOverview() {
     { name: 'Governors Head Lookout', lat: -35.1594, lng: 150.6968 },
     { name: 'Cape St George Lighthouse', lat: -35.1724, lng: 150.6948 },
   ];
-  return <Card title="La ruta, d’un cop d’ull" icon={<Route size={16} />} className="route-card">
+  return <Card title="Mapa de l’itinerari" icon={<MapPin size={16} />} className="route-card">
     <RealRouteMap places={places} center={[-35.105, 150.695]} zoom={12} />
-    <p className="route-caption">Mapa real de la zona · recorregut orientatiu entre les parades</p>
-    <div className="route-legend"><span className="legend-item"><i className="legend-dot" />Parades del viatge</span><span className="legend-item"><i className="legend-line" />Traçat orientatiu</span></div>
+    <p className="route-caption">Mapa real de Jervis Bay · punts d’interès de les dues jornades</p>
+  </Card>;
+}
+function JervisPlaceLinks() {
+  return <Card title="Llocs i enllaços" icon={<MapPin size={16} />}>
+    <div className="link-list">
+      <MapLink label="Huskisson" href={mapsSearch('Huskisson, NSW, Australia')} />
+      <MapLink label="Greenfield Beach" href={mapsSearch('Greenfield Beach, Jervis Bay, NSW')} />
+      <MapLink label="White Sands Walk" href={mapsSearch('White Sands Walk, Jervis Bay, NSW')} />
+      <MapLink label="Hyams Beach" href={mapsSearch('Hyams Beach, NSW, Australia')} />
+      <MapLink label="Chinamans Beach" href={mapsSearch('Chinamans Beach, Jervis Bay, NSW')} />
+      <MapLink label="Green Patch" href={mapsSearch('Green Patch, Booderee National Park, NSW')} />
+      <MapLink label="Murrays Beach" href={mapsSearch('Murrays Beach, Booderee National Park, NSW')} />
+      <MapLink label="Governors Head Lookout" href={mapsSearch('Governors Head Lookout, Booderee National Park, NSW')} />
+      <MapLink label="Cape St George Lighthouse" href={mapsSearch('Cape St George Lighthouse, Booderee National Park, NSW')} />
+    </div>
   </Card>;
 }
 
@@ -77,7 +92,7 @@ function JervisAccommodation() {
       <div className="stack">
         <div className="notice caution" data-testid="notice-car-sleep"><Moon size={18} /><p><strong>Important: dormir al cotxe</strong></p></div>
         <div className="notice"><Compass size={18} /><p>Verifiqueu les normes locals i l’aparcament nocturn permès abans de comptar-hi; no s’ha d’assumir que dormir al cotxe sigui autoritzat.</p></div>
-        <Card title="Allotjament previst" icon={<Moon size={16} />}>
+        <Card title="Allotjament" icon={<Moon size={16} />}>
           <div className="detail-list">
             <Detail label="Pla" value="Dormir al cotxe" testId="text-jervis-sleep-plan" />
             <Detail label="Reserva d’allotjament" value="No n’hi ha" testId="text-jervis-no-booking" />
@@ -85,35 +100,46 @@ function JervisAccommodation() {
           </div>
         </Card>
       </div>
-      <RouteOverview />
+      <Card title="Reserves i pendents" icon={<Compass size={16} />}>
+        <div className="detail-list">
+          <Detail label="Allotjament" value="Sense reserva" />
+          <Detail label="Pla de nit" value="Dormir al cotxe" />
+          <Detail label="Aparcament nocturn" value="Per verificar" />
+        </div>
+      </Card>
     </div>
   </div>;
 }
 
 function JervisTransport() {
   return <div className="content-panel" key="jervis-Transport">
-    <div className="intro-row"><div><div className="eyebrow">Cotxe de lloguer</div><h2 className="panel-title">Sydney ↔ Jervis Bay</h2></div><span className="badge">Ref. U-SYD-2157563</span></div>
+    <div className="intro-row"><div><div className="eyebrow">Lloguer de vehicle</div><h2 className="panel-title">Com ens desplacem</h2></div><span className="badge">Reserva compartida</span></div>
     <div className="content-grid">
-      <Card title="Bargain Car Rentals" icon={<CarFront size={16} />}>
-        <div className="detail-list">
-          <Detail label="Vehicle" value="Compact SUV" testId="text-rental-vehicle" />
-          <Detail label="Recollida" value="Sydney Airport · 1 gen · 07:00" />
-          <Detail label="Devolució" value="Sydney Airport · 2 gen · abans de les 20:00" />
-          <Detail label="Lloguer base" value="$103.76" testId="text-rental-base" />
-          <Detail label="Assegurança" value="Platinum & Roadside Assistance" />
-          <Detail label="Lloguer + assegurança" value="$213.74" testId="text-rental-total" />
-        </div>
-      </Card>
       <div className="stack">
-        <Card title="Recollida i retorn" icon={<MapPin size={16} />}>
-          <div className="link-list">
-            <MapLink label="Sydney Airport" href={mapsSearch('Sydney Airport')} />
-            <MapLink label="Conducció · Sydney → Huskisson" href={mapsDirections('Sydney Airport', 'Huskisson, NSW, Australia')} />
-            <MapLink label="Conducció · Huskisson → Sydney Airport" href={mapsDirections('Huskisson, NSW, Australia', 'Sydney Airport')} />
+        <Card title="Transport" icon={<CarFront size={16} />}>
+          <div className="detail-list">
+            <Detail label="Empresa" value="Bargain Car Rentals" />
+            <Detail label="Referència" value="U-SYD-2157563" />
+            <Detail label="Vehicle" value="Compact SUV" testId="text-rental-vehicle" />
+            <Detail label="Recollida" value="Sydney Airport · 1 gen · 07:00" />
+            <Detail label="Devolució" value="Sydney Airport · 2 gen · abans de les 20:00" />
+            <Detail label="Lloguer base" value="$103.76" testId="text-rental-base" />
+            <Detail label="Assegurança" value="Platinum & Roadside Assistance" />
+            <Detail label="Lloguer + assegurança" value="$213.74" testId="text-rental-total" />
           </div>
+          <MapLink label="Web oficial · Bargain Car Rentals Sydney Airport" href="https://bargaincarrentals.com.au/locations/sydney-airport/" />
         </Card>
-        <div className="notice"><p>El trajecte inicial és d’aproximadament <strong>183 km / 2 h 20 min sense trànsit</strong>. Reserveu temps extra per Cap d’Any.</p></div>
+        <div className="notice"><p>La sucursal de Bargain és fora de les terminals, a <strong>1581 Botany Road, Botany</strong>, i el web indica un servei de shuttle gratuït. Reviseu les instruccions de recollida del bo per confirmar el punt exacte.</p></div>
       </div>
+      <Card title="Llocs i trajectes" icon={<MapPin size={16} />}>
+        <div className="link-list">
+          <MapLink label="Oficina Bargain · Botany Road" href={mapsSearch('1581 Botany Road, Botany NSW 2019')} />
+          <MapLink label="Sydney Airport" href={mapsSearch('Sydney Airport')} />
+          <MapLink label="Conducció · Botany → Huskisson" href={mapsDirections('1581 Botany Road, Botany NSW 2019', 'Huskisson, NSW, Australia')} />
+          <MapLink label="Conducció · Huskisson → Botany" href={mapsDirections('Huskisson, NSW, Australia', '1581 Botany Road, Botany NSW 2019')} />
+        </div>
+        <p className="route-caption">Trajecte inicial aproximat: 183 km / 2 h 20 min sense trànsit, més el temps de recollida i el shuttle.</p>
+      </Card>
     </div>
   </div>;
 }
@@ -156,6 +182,7 @@ function JervisItinerary() {
       </Card>
       <div className="stack">
         <RouteOverview />
+        <JervisPlaceLinks />
         <Card title="Parcs nacionals" icon={<TentTree size={16} />}>
           <p style={{ fontSize: 12, lineHeight: 1.55, color: '#69756a', margin: '0 0 10px' }}>Informació oficial sobre els passis i les taxes dels parcs de Nova Gal·les del Sud.</p>
           <MapLink label="Informació de passis · NSW National Parks" href="https://www.nationalparks.nsw.gov.au/passes-and-fees/park-passes" />
@@ -164,30 +191,42 @@ function JervisItinerary() {
     </div>
   </div>;
 }
+
 function JervisActivities() {
   return <div className="content-panel" key="jervis-Activitats">
     <div className="intro-row"><div><div className="eyebrow">Aigua, camins i costa</div><h2 className="panel-title">El millor de la badia</h2></div><span className="badge">A l’aire lliure</span></div>
     <div className="content-grid">
-      <Card title="Idees del viatge" icon={<Waves size={16} />}>
+      <Card title="Activitats" icon={<Waves size={16} />}>
         <div className="activity-row"><span className="activity-number">01</span><div><h4>White Sands Walk + Scribbly Gum Track</h4><p>Circuit de 2,5 km · 30–90 min · grau 3.</p><MapLink label="Mapa · White Sands Walk" href={mapsSearch('White Sands Walk, Jervis Bay, NSW')} /></div></div>
         <div className="activity-row"><span className="activity-number">02</span><div><h4>Bany i costa</h4><p>Hyams Beach per dinar i bany; snorkel a Greenfield o Chinamans Beach segons el mar.</p><MapLink label="Mapa · Hyams Beach" href={mapsSearch('Hyams Beach, NSW, Australia')} /></div></div>
         <div className="activity-row"><span className="activity-number">03</span><div><h4>Green Patch i Murrays Beach</h4><p>Mirar de veure fauna a Green Patch i fer snorkel a Murrays Beach si les condicions ho permeten.</p><MapLink label="Mapa · Murrays Beach" href={mapsSearch('Murrays Beach, Booderee National Park, NSW')} /></div></div>
       </Card>
-      <Card title="Llocs desats al mapa" icon={<MapPin size={16} />}>
-        <div className="link-list">
-          <MapLink label="Huskisson" href={mapsSearch('Huskisson, NSW, Australia')} />
-          <MapLink label="Greenfield Beach" href={mapsSearch('Greenfield Beach, Jervis Bay, NSW')} />
-          <MapLink label="White Sands Walk" href={mapsSearch('White Sands Walk, Jervis Bay, NSW')} />
-          <MapLink label="Hyams Beach" href={mapsSearch('Hyams Beach, NSW, Australia')} />
-          <MapLink label="Chinamans Beach" href={mapsSearch('Chinamans Beach, Jervis Bay, NSW')} />
-          <MapLink label="Green Patch" href={mapsSearch('Green Patch, Booderee National Park, NSW')} />
-          <MapLink label="Murrays Beach" href={mapsSearch('Murrays Beach, Booderee National Park, NSW')} />
-          <MapLink label="Governors Head Lookout" href={mapsSearch('Governors Head Lookout, Booderee National Park, NSW')} />
-          <MapLink label="Cape St George Lighthouse" href={mapsSearch('Cape St George Lighthouse, Booderee National Park, NSW')} />
-        </div>
-      </Card>
+      <JervisPlaceLinks />
     </div>
   </div>;
+}
+
+function PortAccommodation() {
+  return <div className="content-panel" key="port-Allotjament">
+    <div className="intro-row"><div><div className="eyebrow">Estada a Port Stephens</div><h2 className="panel-title">Un lloc per fer base</h2></div><span className="badge">Seleccionat / reservat</span></div>
+    <div className="content-grid">
+      <Card title="Allotjament" icon={<Moon size={16} />}>
+        <p style={{ fontSize: 13, lineHeight: 1.6, color: '#657267', margin: '0 0 15px' }}>Port Stephens Motel, allotjament seleccionat i reservat.</p>
+        <div className="detail-list"><Detail label="Allotjament" value="Port Stephens Motel" testId="text-port-motel" /><Detail label="Estat" value="Seleccionat i reservat" /></div>
+        <MapLink label="Web oficial · Port Stephens Motel" href="https://www.psmotel.com/" />
+        <MapLink label="Adreça i mapa · 44 Magnus Street, Nelson Bay" href={mapsSearch('44 Magnus Street, Nelson Bay NSW 2315')} />
+      </Card>
+      <ReservesPort />
+    </div>
+  </div>;
+}
+function ReservesPort() {
+  return <Card title="Reserves i pendents" icon={<Compass size={16} />}>
+    <div className="detail-list">
+      <Detail label="Allotjament" value="Port Stephens Motel · reservat" testId="text-port-booking-status" />
+      <Detail label="Transport d’anada i tornada" value="Per confirmar" testId="text-port-transport-status" />
+    </div>
+  </Card>;
 }
 
 function PortAccommodation() {
@@ -224,21 +263,14 @@ function PortItinerary() {
   return <div className="content-panel" key="port-Itinerari">
     <div className="intro-row"><div><div className="eyebrow">22–23 de gener · sense horaris fixats</div><h2 className="panel-title">Dues jornades a la costa</h2></div><span className="badge warm">Proposta · no confirmada</span></div>
     <div className="content-grid">
-      <Card title="Ordre suggerit" icon={<Route size={16} />}>
+      <Card title="Itinerari" icon={<Route size={16} />}>
         <div className="notice" style={{ marginBottom: 16 }}><p><strong>Proposta · no confirmada.</strong> L’ordre és orientatiu; no s’han compartit horaris ni reserves d’activitats.</p></div>
         <PortProposal day="Dia 1 · proposta" entries={PORT_DAY1} />
         <PortProposal day="Dia 2 · proposta" entries={PORT_DAY2} />
       </Card>
       <div className="stack">
-        <Card title="Llocs al mapa" icon={<MapPin size={16} />}>
-          <div className="link-list">
-            <MapLink label="Tomaree Head Summit Walk" href={mapsSearch('Tomaree Head Summit Walk, NSW')} />
-            <MapLink label="Fly Point Aquatic Reserve" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} />
-            <MapLink label="Nelson Bay waterfront / promenade" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} />
-            <MapLink label="Port Stephens Motel" href={mapsSearch('Port Stephens Motel, Port Stephens, NSW')} />
-          </div>
-        </Card>
         <RouteOverviewPort />
+        <PortPlaceLinks />
       </div>
     </div>
   </div>;
@@ -248,14 +280,25 @@ function PortProposal({ day, entries }: { day: string; entries: PortEntry[] }) {
 }
 function RouteOverviewPort() {
   const places: MapPlace[] = [
-    { name: 'Port Stephens Motel', lat: -32.7204, lng: 152.1438 },
+    { name: 'Port Stephens Motel', lat: -32.718805, lng: 152.14999 },
     { name: 'Tomaree Head Summit', lat: -32.7185, lng: 152.1840 },
     { name: 'Nelson Bay', lat: -32.7218, lng: 152.1432 },
     { name: 'Fly Point Aquatic Reserve', lat: -32.7191, lng: 152.1512 },
   ];
-  return <Card title="Punts clau del cap de setmana" icon={<Route size={16} />} className="route-card">
-    <RealRouteMap places={places} center={[-32.72, 152.146]} zoom={14} />
-    <p className="route-caption">Mapa real de Port Stephens · punts d’interès, no és una ruta de conducció</p>
+  return <Card title="Mapa de l’itinerari" icon={<MapPin size={16} />} className="route-card">
+    <RealRouteMap places={places} center={[-32.72, 152.151]} zoom={14} />
+    <p className="route-caption">Mapa real de Port Stephens · allotjament i punts d’interès</p>
+  </Card>;
+}
+function PortPlaceLinks() {
+  return <Card title="Llocs i enllaços" icon={<MapPin size={16} />}>
+    <div className="link-list">
+      <MapLink label="Port Stephens Motel · web oficial" href="https://www.psmotel.com/" />
+      <MapLink label="Port Stephens Motel · mapa" href={mapsSearch('44 Magnus Street, Nelson Bay NSW 2315')} />
+      <MapLink label="Tomaree Head Summit Walk" href={mapsSearch('Tomaree Head Summit Walk, NSW')} />
+      <MapLink label="Fly Point Aquatic Reserve" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} />
+      <MapLink label="Nelson Bay waterfront" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} />
+    </div>
   </Card>;
 }
 
@@ -263,61 +306,106 @@ function PortActivities() {
   return <div className="content-panel" key="port-Activitats">
     <div className="intro-row"><div><div className="eyebrow">Mar i vistes</div><h2 className="panel-title">Tres prioritats, sense presses</h2></div><span className="badge warm">Tot és proposta</span></div>
     <div className="content-grid">
-      <Card title="Activitats proposades" icon={<Waves size={16} />}>
+      <Card title="Activitats" icon={<Waves size={16} />}>
         <div className="activity-row"><span className="activity-number">01</span><div><h4>Tomaree Head Summit Walk</h4><p>La caminada prioritària del viatge. Proposta subjecta a condicions i planificació.</p><MapLink label="Mapa · Tomaree Head Summit Walk" href={mapsSearch('Tomaree Head Summit Walk, NSW')} /></div></div>
         <div className="activity-row"><span className="activity-number">02</span><div><h4>Fly Point Aquatic Reserve</h4><p>Snorkel proposat, sempre condicionat a l’estat del mar.</p><MapLink label="Mapa · Fly Point Aquatic Reserve" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} /></div></div>
         <div className="activity-row"><span className="activity-number">03</span><div><h4>Passeig marítim de Nelson Bay</h4><p>Una passejada a tocar de l’aigua per completar el cap de setmana.</p><MapLink label="Mapa · Nelson Bay waterfront" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} /></div></div>
       </Card>
-      <ReservesPort />
+      <PortPlaceLinks />
+    </div>
+  </div>;
+}
+
+function PortTransport() {
+  return <div className="content-panel" key="port-Transport">
+    <div className="intro-row"><div><div className="eyebrow">Anada, tornada i mobilitat local</div><h2 className="panel-title">Com ens desplacem</h2></div><span className="badge warm">Pendent de confirmar</span></div>
+    <div className="content-grid">
+      <Card title="Transport" icon={<CarFront size={16} />}>
+        <div className="detail-list">
+          <Detail label="Transport d’anada i tornada" value="Per confirmar" />
+          <Detail label="Desplaçaments locals" value="Per planificar" />
+        </div>
+      </Card>
+      <Card title="Llocs i trajectes" icon={<MapPin size={16} />}>
+        <div className="link-list">
+          <MapLink label="Port Stephens Motel" href={mapsSearch('44 Magnus Street, Nelson Bay NSW 2315')} />
+          <MapLink label="Nelson Bay waterfront" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} />
+          <MapLink label="Tomaree Head Summit Walk" href={mapsSearch('Tomaree Head Summit Walk, NSW')} />
+          <MapLink label="Fly Point Aquatic Reserve" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} />
+        </div>
+      </Card>
     </div>
   </div>;
 }
 
 function PhuketAccommodation() {
   return <div className="content-panel" key="phuket-Allotjament">
-    <div className="intro-row"><div><div className="eyebrow">Phuket · Tailàndia</div><h2 className="panel-title">Allotjament per decidir</h2></div><span className="badge warm">Sense reserves confirmades</span></div>
+    <div className="intro-row"><div><div className="eyebrow">Estada a Phuket</div><h2 className="panel-title">Allotjament per decidir</h2></div><span className="badge warm">Sense reserves confirmades</span></div>
     <div className="content-grid">
-      <Card title="Reserves i pendents" icon={<Moon size={16} />}>
-        <div className="pending-grid">
-          <div className="pending-item"><span>01 · Vols</span><strong>Sense reserva confirmada</strong></div>
-          <div className="pending-item"><span>02 · Allotjament</span><strong>Per decidir</strong></div>
-          <div className="pending-item"><span>03 · Transport local</span><strong>Per planificar</strong></div>
+      <Card title="Allotjament" icon={<Moon size={16} />}>
+        <p style={{ fontSize: 13, lineHeight: 1.6, color: '#657267', margin: '0 0 12px' }}>Encara no s’ha triat cap hotel ni allotjament.</p>
+        <div className="detail-list"><Detail label="Estat" value="Per decidir" /></div>
+      </Card>
+      <Card title="Reserves i pendents" icon={<Compass size={16} />}>
+        <div className="detail-list">
+          <Detail label="Vols" value="Sense reserva confirmada" />
+          <Detail label="Allotjament" value="Per decidir" />
+          <Detail label="Transport local" value="Per planificar" />
         </div>
       </Card>
-      <div className="notice"><Compass size={18} /><p>Encara no s’ha triat cap allotjament. No hi ha hotel ni reserva confirmada.</p></div>
     </div>
   </div>;
 }
 function PhuketTransport() {
   return <div className="content-panel" key="phuket-Transport">
-    <div className="intro-row"><div><div className="eyebrow">Arribada i desplaçaments</div><h2 className="panel-title">Transport per planificar</h2></div><span className="badge warm">Encara obert</span></div>
+    <div className="intro-row"><div><div className="eyebrow">Arribada i desplaçaments</div><h2 className="panel-title">Com ens desplacem</h2></div><span className="badge warm">Encara obert</span></div>
     <div className="content-grid">
-      <Card title="Reserves i pendents" icon={<CarFront size={16} />}>
-        <div className="pending-grid">
-          <div className="pending-item"><span>Vols</span><strong>No reservats</strong></div>
-          <div className="pending-item"><span>Transport local</span><strong>Per planificar</strong></div>
-          <div className="pending-item"><span>Allotjament</span><strong>Per decidir</strong></div>
+      <Card title="Transport" icon={<CarFront size={16} />}>
+        <div className="detail-list">
+          <Detail label="Vols" value="No reservats" />
+          <Detail label="Transport local" value="Per planificar" />
         </div>
       </Card>
-      <Card title="Destinació" icon={<MapPin size={16} />}>
-        <p style={{ fontSize: 13, lineHeight: 1.6, color: '#657267', margin: '0 0 12px' }}>El viatge encara està per planificar. No hi ha vols ni transports reservats.</p>
-        <MapLink label="Phuket · mapa" href={mapsSearch('Phuket, Thailand')} />
+      <Card title="Llocs i trajectes" icon={<MapPin size={16} />}>
+        <div className="link-list">
+          <MapLink label="Phuket International Airport" href={mapsSearch('Phuket International Airport, Thailand')} />
+          <MapLink label="Phuket" href={mapsSearch('Phuket, Thailand')} />
+        </div>
       </Card>
     </div>
   </div>;
+}
+function PhuketMap() {
+  const places: MapPlace[] = [{ name: 'Phuket', lat: 7.9519, lng: 98.3381 }];
+  return <Card title="Mapa de l’itinerari" icon={<MapPin size={16} />} className="route-card">
+    <RealRouteMap places={places} center={[7.9519, 98.3381]} zoom={9} />
+    <p className="route-caption">Mapa general de Phuket · itinerari encara per definir</p>
+  </Card>;
+}
+function PhuketPlaceLinks() {
+  return <Card title="Llocs i enllaços" icon={<MapPin size={16} />}>
+    <div className="link-list">
+      <MapLink label="Phuket · mapa" href={mapsSearch('Phuket, Thailand')} />
+      <MapLink label="Phuket International Airport" href={mapsSearch('Phuket International Airport, Thailand')} />
+    </div>
+  </Card>;
 }
 function PhuketItinerary() {
   return <div className="content-panel" key="phuket-Itinerari">
     <div className="intro-row"><div><div className="eyebrow">17 de febrer–1 de març</div><h2 className="panel-title">Primer, imaginar el viatge</h2></div><span className="badge warm">Idea de viatge</span></div>
     <div className="content-grid">
-      <div className="notice caution"><Compass size={18} /><p><strong>Idea de viatge · sense reserves confirmades.</strong> Encara no hi ha itinerari dia a dia: el viatge és per planificar.</p></div>
-      <Card title="Reserves i pendents" icon={<MapPin size={16} />}>
-        <div className="detail-list">
+      <Card title="Itinerari" icon={<Route size={16} />}>
+        <div className="notice caution"><Compass size={18} /><p><strong>Idea de viatge · sense reserves confirmades.</strong> Encara no hi ha itinerari dia a dia: el viatge és per planificar.</p></div>
+        <div className="detail-list" style={{ marginTop: 16 }}>
           <Detail label="Vols" value="No reservats" testId="text-phuket-flights" />
           <Detail label="Allotjament" value="Per decidir" testId="text-phuket-stay" />
           <Detail label="Transport local" value="Per planificar" testId="text-phuket-local-transport" />
         </div>
       </Card>
+      <div className="stack">
+        <PhuketMap />
+        <PhuketPlaceLinks />
+      </div>
     </div>
   </div>;
 }
@@ -325,16 +413,14 @@ function PhuketActivities() {
   return <div className="content-panel" key="phuket-Activitats">
     <div className="intro-row"><div><div className="eyebrow">Phuket · Tailàndia</div><h2 className="panel-title">El viatge encara per dibuixar</h2></div><span className="badge warm">Sense reserves confirmades</span></div>
     <div className="content-grid">
-      <Card title="Estat del viatge" icon={<Waves size={16} />}>
-        <p style={{ fontSize: 13, lineHeight: 1.65, color: '#657267', margin: '0 0 15px' }}>Encara no s’ha concretat un itinerari ni activitats. El viatge continua pendent de planificació.</p>
-        <MapLink label="Phuket · mapa" href={mapsSearch('Phuket, Thailand')} />
+      <Card title="Activitats" icon={<Waves size={16} />}>
+        <p style={{ fontSize: 13, lineHeight: 1.65, color: '#657267', margin: '0 0 15px' }}>Encara no s’han concretat activitats ni un itinerari. El viatge continua pendent de planificació.</p>
       </Card>
-      <Card title="Reserves i pendents" icon={<Compass size={16} />}>
-        <div className="detail-list"><Detail label="Vols" value="No reservats" /><Detail label="Allotjament" value="Per decidir" /><Detail label="Transport local" value="Per planificar" /></div>
-      </Card>
+      <PhuketPlaceLinks />
     </div>
   </div>;
 }
+
 function contentFor(trip: TripId, section: Section) {
   if (trip === 'jervis') {
     if (section === 'Allotjament') return <JervisAccommodation />;
@@ -344,7 +430,7 @@ function contentFor(trip: TripId, section: Section) {
   }
   if (trip === 'port') {
     if (section === 'Allotjament') return <PortAccommodation />;
-    if (section === 'Transport') return <div className="content-panel" key="port-Transport"><div className="intro-row"><div><div className="eyebrow">Desplaçament d’anada i tornada</div><h2 className="panel-title">Transport per confirmar</h2></div><span className="badge warm">Pendent</span></div><div className="content-grid"><ReservesPort /><Card title="Llocs del viatge" icon={<MapPin size={16} />}><div className="link-list"><MapLink label="Port Stephens Motel" href={mapsSearch('Port Stephens Motel, Port Stephens, NSW')} /><MapLink label="Nelson Bay waterfront / promenade" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} /></div></Card></div></div>;
+    if (section === 'Transport') return <PortTransport />;
     if (section === 'Itinerari') return <PortItinerary />;
     return <PortActivities />;
   }
