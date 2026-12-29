@@ -94,7 +94,7 @@
 .updated { font-family:var(--app-font-mono); color:#d5ddcb; font-size:10px; font-style:italic; letter-spacing:.06em; margin:0; white-space:nowrap; }
 /* Tres peces WebP formen una única il·lustració contínua, sense cap requadre. */
 .masthead-couple { position:absolute; top:0; bottom:0; right:max(18px, calc((100vw - 1120px) / 2 - 72px)); display:flex; flex-wrap:nowrap; align-items:stretch; width:max-content; max-width:58vw; overflow:hidden; z-index:1; pointer-events:none; background:transparent; }
-.masthead-couple img { display:block; flex:0 0 auto; height:100%; width:auto; max-width:none; object-fit:contain; object-position:bottom; border:0; border-radius:0; margin:0; padding:0; }
+.masthead-couple img { display:block; flex:0 0 auto; height:90%; width:auto; max-width:none; object-fit:contain; object-position:bottom; border:0; border-radius:0; margin:0; padding:0; }
 .trip-switcher {
   display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 0;
   position: relative; z-index: 2;
@@ -210,7 +210,7 @@
   .masthead-copy { position:relative; z-index:2; width:60%; max-width:340px; }
   .masthead-intro { font-size:12px; max-width:340px; margin-bottom:8px; }
   .updated { font-size:8px; white-space:normal; }
-  .masthead-couple { top:auto; bottom:150px; right:12px; height:min(30vw, 170px); max-height:170px; max-width:42vw; }
+  .masthead-couple { top:auto; bottom:130px; right:12px; height:min(30vw, 170px); max-height:170px; max-width:42vw; }
   .trip-switcher { padding-top:17px; gap:5px; }
   .trip-tab { min-width: 134px; padding:11px 13px 12px; font-size:12px; }
   .trip-heading { display:block; padding:22px 0 17px; }
