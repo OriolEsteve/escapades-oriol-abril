@@ -81,6 +81,7 @@ function JervisPlaceLinks() {
       <MapLink label="Murrays Beach" href={mapsSearch('Murrays Beach, Booderee National Park, NSW')} />
       <MapLink label="Governors Head Lookout" href={mapsSearch('Governors Head Lookout, Booderee National Park, NSW')} />
       <MapLink label="Cape St George Lighthouse" href={mapsSearch('Cape St George Lighthouse, Booderee National Park, NSW')} />
+      <MapLink label="Passis i taxes · NSW National Parks" href="https://www.nationalparks.nsw.gov.au/passes-and-fees/park-passes" />
     </div>
   </Card>;
 }
@@ -183,10 +184,6 @@ function JervisItinerary() {
       <div className="stack">
         <RouteOverview />
         <JervisPlaceLinks />
-        <Card title="Parcs nacionals" icon={<TentTree size={16} />}>
-          <p style={{ fontSize: 12, lineHeight: 1.55, color: '#69756a', margin: '0 0 10px' }}>Informació oficial sobre els passis i les taxes dels parcs de Nova Gal·les del Sud.</p>
-          <MapLink label="Informació de passis · NSW National Parks" href="https://www.nationalparks.nsw.gov.au/passes-and-fees/park-passes" />
-        </Card>
       </div>
     </div>
   </div>;
@@ -281,9 +278,9 @@ function PortProposal({ day, entries }: { day: string; entries: PortEntry[] }) {
 function RouteOverviewPort() {
   const places: MapPlace[] = [
     { name: 'Port Stephens Motel', lat: -32.718805, lng: 152.14999 },
-    { name: 'Tomaree Head Summit', lat: -32.7185, lng: 152.1840 },
+    { name: 'Tomaree Head Summit', lat: -32.71817, lng: 152.18292 },
     { name: 'Nelson Bay', lat: -32.7218, lng: 152.1432 },
-    { name: 'Fly Point Aquatic Reserve', lat: -32.7191, lng: 152.1512 },
+    { name: 'Fly Point Aquatic Reserve', lat: -32.71432, lng: 152.15133 },
   ];
   return <Card title="Mapa de l’itinerari" icon={<MapPin size={16} />} className="route-card">
     <RealRouteMap places={places} center={[-32.72, 152.151]} zoom={14} />
@@ -295,8 +292,10 @@ function PortPlaceLinks() {
     <div className="link-list">
       <MapLink label="Port Stephens Motel · web oficial" href="https://www.psmotel.com/" />
       <MapLink label="Port Stephens Motel · mapa" href={mapsSearch('44 Magnus Street, Nelson Bay NSW 2315')} />
-      <MapLink label="Tomaree Head Summit Walk" href={mapsSearch('Tomaree Head Summit Walk, NSW')} />
-      <MapLink label="Fly Point Aquatic Reserve" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} />
+      <MapLink label="Tomaree Head Summit Walk · mapa" href={mapsSearch('Tomaree Head Summit Walk, NSW')} />
+      <MapLink label="Informació oficial · Tomaree Head Summit Walk" href="https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-head-summit-walk" />
+      <MapLink label="Fly Point Aquatic Reserve · mapa" href={mapsSearch('Fly Point Aquatic Reserve, Nelson Bay, NSW')} />
+      <MapLink label="Informació oficial · Fly Point Aquatic Reserve" href="https://www.portstephens.nsw.gov.au/community/community-venues/parks-and-reserves/fly-point-aquatic-reserve" />
       <MapLink label="Nelson Bay waterfront" href={mapsSearch('Nelson Bay waterfront promenade, NSW')} />
     </div>
   </Card>;
