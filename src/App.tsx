@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { CarFront, Compass, ExternalLink, MapPin, Moon, Route, TentTree, Waves } from 'lucide-react';
 
 type TripId = 'jervis' | 'port' | 'phuket';
@@ -29,24 +31,42 @@ function Card({ title, icon, children, className = '' }: { title: string; icon: 
 function Detail({ label, value, testId }: { label: string; value: string; testId?: string }) {
   return <div className="detail-line"><span>{label}</span><strong data-testid={testId}>{value}</strong></div>;
 }
+type MapPlace = { name: string; lat: number; lng: number };
+function RealRouteMap({ places, center, zoom = 12 }: { places: MapPlace[]; center: [number, number]; zoom?: number }) {
+  const mapElement = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!mapElement.current) return;
+    const map = L.map(mapElement.current, { scrollWheelZoom: false }).setView(center, zoom);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO', subdomains: 'abcd', maxZoom: 19
+    }).addTo(map);
+    const points = places.map((place, index) => {
+      L.circleMarker([place.lat, place.lng], { radius: 7, color: '#f8f5e9', weight: 3, fillColor: index === 0 ? '#b48250' : '#426b50', fillOpacity: 1 })
+        .addTo(map).bindTooltip(place.name, { direction: 'top', offset: [0, -7] });
+      return [place.lat, place.lng] as [number, number];
+    });
+    L.polyline(points, { color: '#426b50', weight: 4, opacity: .9, dashArray: '7 8', lineCap: 'round' }).addTo(map);
+    map.fitBounds(L.latLngBounds(points).pad(.18));
+    const resize = () => map.invalidateSize();
+    window.setTimeout(resize, 120);
+    return () => map.remove();
+  }, [places, center, zoom]);
+  return <div className="real-route-map" ref={mapElement} role="img" aria-label={`Mapa real amb les parades: ${places.map(p => p.name).join(', ')}`} />;
+}
 function RouteOverview() {
+  const places: MapPlace[] = [
+    { name: 'Huskisson', lat: -35.0408, lng: 150.6728 },
+    { name: 'Greenfield Beach', lat: -35.0942, lng: 150.6962 },
+    { name: 'Hyams Beach', lat: -35.1017, lng: 150.6935 },
+    { name: 'Green Patch', lat: -35.1394, lng: 150.7061 },
+    { name: 'Murrays Beach', lat: -35.1558, lng: 150.6945 },
+    { name: 'Governors Head Lookout', lat: -35.1594, lng: 150.6968 },
+    { name: 'Cape St George Lighthouse', lat: -35.1724, lng: 150.6948 },
+  ];
   return <Card title="La ruta, d’un cop d’ull" icon={<Route size={16} />} className="route-card">
-    <svg className="route-art" viewBox="0 0 440 190" role="img" aria-labelledby="jervis-map-title jervis-map-desc">
-      <title id="jervis-map-title">Esquema de la ruta per Jervis Bay</title>
-      <desc id="jervis-map-desc">Recorregut esquemàtic de Sydney a Huskisson i les parades de la badia.</desc>
-      <path d="M24 153 C61 143 82 111 115 116 S153 136 181 101 S231 89 251 108 S289 129 312 91 S355 76 371 49 S404 35 419 27" fill="none" stroke="#c8d2b8" strokeWidth="12" strokeLinecap="round" />
-      <path d="M24 153 C61 143 82 111 115 116 S153 136 181 101 S231 89 251 108 S289 129 312 91 S355 76 371 49 S404 35 419 27" fill="none" stroke="#62805a" strokeWidth="2.5" strokeDasharray="4 7" strokeLinecap="round" />
-      <path d="M140 28 C166 14 196 34 220 25 S272 22 293 40 S330 40 345 28" fill="none" stroke="#d9e0d1" strokeWidth="18" strokeLinecap="round" />
-      <path d="M140 28 C166 14 196 34 220 25 S272 22 293 40 S330 40 345 28" fill="none" stroke="#a8b692" strokeWidth="1" strokeDasharray="3 5" />
-      {[
-        { x: 24, y: 153, label: 'Sydney' }, { x: 181, y: 101, label: 'Huskisson' }, { x: 251, y: 108, label: 'Hyams Beach' }, { x: 312, y: 91, label: 'Green Patch' }, { x: 371, y: 49, label: 'Murrays Beach' }, { x: 419, y: 27, label: 'Cape St George' },
-      ].map((point, index) => <g key={point.label}>
-        <circle cx={point.x} cy={point.y} r="6" fill={index === 0 ? '#b48250' : '#527550'} stroke="#f7f3e8" strokeWidth="2.5" />
-        <text x={point.x + (index === 0 ? 9 : 10)} y={point.y - (index >= 4 ? 10 : 9)} fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">{point.label}</text>
-      </g>)}
-    </svg>
-    <p className="route-caption">Esquema orientatiu, no a escala</p>
-    <div className="route-legend"><span className="legend-item"><i className="legend-dot" />Parades a la badia</span><span className="legend-item"><i className="legend-line" />Traçat orientatiu</span></div>
+    <RealRouteMap places={places} center={[-35.105, 150.695]} zoom={12} />
+    <p className="route-caption">Mapa real de la zona · recorregut orientatiu entre les parades</p>
+    <div className="route-legend"><span className="legend-item"><i className="legend-dot" />Parades del viatge</span><span className="legend-item"><i className="legend-line" />Traçat orientatiu</span></div>
   </Card>;
 }
 
@@ -227,20 +247,18 @@ function PortProposal({ day, entries }: { day: string; entries: PortEntry[] }) {
   return <div className="day-block"><h3 className="day-label">{day}</h3>{entries.map(entry => <div className="activity-row" key={entry.title}><span className="activity-number">{entry.n}</span><div><h4>{entry.title}</h4><p>{entry.body}</p><MapLink label={`Mapa · ${entry.link[0]}`} href={entry.link[1]} /></div></div>)}</div>;
 }
 function RouteOverviewPort() {
+  const places: MapPlace[] = [
+    { name: 'Port Stephens Motel', lat: -32.7204, lng: 152.1438 },
+    { name: 'Tomaree Head Summit', lat: -32.7185, lng: 152.1840 },
+    { name: 'Nelson Bay', lat: -32.7218, lng: 152.1432 },
+    { name: 'Fly Point Aquatic Reserve', lat: -32.7191, lng: 152.1512 },
+  ];
   return <Card title="Punts clau del cap de setmana" icon={<Route size={16} />} className="route-card">
-    <svg className="route-art" viewBox="0 0 440 150" role="img" aria-labelledby="port-map-title">
-      <title id="port-map-title">Esquema orientatiu dels punts clau de Port Stephens</title>
-      <path d="M38 101 C92 73 117 48 172 55 S245 114 278 85 S329 39 396 38" fill="none" stroke="#c7d1b6" strokeWidth="18" strokeLinecap="round" />
-      <path d="M38 101 C92 73 117 48 172 55 S245 114 278 85 S329 39 396 38" fill="none" stroke="#62805a" strokeWidth="2" strokeDasharray="4 7" />
-      <circle cx="38" cy="101" r="6" fill="#527550" /><circle cx="172" cy="55" r="6" fill="#527550" /><circle cx="278" cy="85" r="6" fill="#527550" /><circle cx="396" cy="38" r="6" fill="#b48250" />
-      <text x="26" y="124" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Tomaree Head</text>
-      <text x="144" y="36" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Fly Point</text>
-      <text x="255" y="111" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Nelson Bay</text>
-      <text x="362" y="20" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Motel</text>
-    </svg>
-    <p className="route-caption">Esquema de referència, no és una ruta de conducció</p>
+    <RealRouteMap places={places} center={[-32.72, 152.146]} zoom={14} />
+    <p className="route-caption">Mapa real de Port Stephens · punts d’interès, no és una ruta de conducció</p>
   </Card>;
 }
+
 function PortActivities() {
   return <div className="content-panel" key="port-Activitats">
     <div className="intro-row"><div><div className="eyebrow">Mar i vistes</div><h2 className="panel-title">Tres prioritats, sense presses</h2></div><span className="badge warm">Tot és proposta</span></div>
