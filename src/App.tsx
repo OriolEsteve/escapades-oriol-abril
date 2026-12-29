@@ -440,7 +440,7 @@ function App() {
             <div className="updated" data-testid="text-last-updated">{UPDATED}</div>
           </div>
           <div className="masthead-couple" role="img" aria-label="Il·lustració d’Oriol i Abril">
-            <img src="/escapades-oriol-abril/masthead-couple.png" alt="" decoding="async" />
+            <img src="/escapades-oriol-abril/Retrat gravat amb samarretes llises.png" alt="" decoding="async" />
           </div>
         </div>
         <div className="trip-switcher" role="tablist" aria-label="Tria un viatge">
