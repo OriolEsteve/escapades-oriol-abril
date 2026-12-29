@@ -236,7 +236,7 @@ function RouteOverviewPort() {
       <text x="26" y="124" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Tomaree Head</text>
       <text x="144" y="36" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Fly Point</text>
       <text x="255" y="111" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Nelson Bay</text>
-      <text x="362" y="20" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Base</text>
+      <text x="362" y="20" fill="#52614f" fontSize="9" fontFamily="DM Mono, monospace">Motel</text>
     </svg>
     <p className="route-caption">Esquema de referència, no és una ruta de conducció</p>
   </Card>;
