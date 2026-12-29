@@ -9,7 +9,7 @@ const UPDATED = 'Actualitzat a 29 de desembre de 2026';
 const SECTIONS: Section[] = ['Allotjament', 'Transport', 'Itinerari', 'Activitats'];
 const TRIPS: { id: TripId; name: string; eyebrow: string; subtitle: string; state: string }[] = [
   { id: 'jervis', name: 'Jervis Bay', eyebrow: 'Austràlia · escapada curta', subtitle: '1–2 de gener de 2027 · Jervis Bay · Oriol i Abril', state: 'Dues jornades · una nit' },
-  { id: 'port', name: 'Port Stephens', eyebrow: 'Austràlia · cap de setmana', subtitle: '22–23 de gener de 2027 · Port Stephens · Oriol, Abril i Laia (la mare de l’Abril)', state: 'Dues jornades' },
+  { id: 'port', name: 'Port Stephens', eyebrow: 'Austràlia · cap de setmana', subtitle: '22–23 de gener de 2027 · Port Stephens · Oriol, Abril i Laia', state: 'Dues jornades' },
   { id: 'phuket', name: 'Phuket', eyebrow: 'Tailàndia · viatge llarg', subtitle: '17 de febrer–1 de març de 2027 · Phuket, Tailàndia · Oriol i Abril', state: 'Idea per planificar' },
 ];
 
