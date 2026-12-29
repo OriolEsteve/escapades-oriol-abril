@@ -210,7 +210,7 @@
   .masthead-copy { position:relative; z-index:2; width:60%; max-width:340px; }
   .masthead-intro { font-size:12px; max-width:340px; margin-bottom:8px; }
   .updated { font-size:8px; white-space:normal; }
-  .masthead-couple { top:auto; bottom:15; right:12px; height:calc(42vw * .6617647); max-height:112px; max-width:42vw; }
+  .masthead-couple { top:auto; bottom:150px; right:12px; height:min(30vw, 170px); max-height:170px; max-width:42vw; }
   .trip-switcher { padding-top:17px; gap:5px; }
   .trip-tab { min-width: 134px; padding:11px 13px 12px; font-size:12px; }
   .trip-heading { display:block; padding:22px 0 17px; }
