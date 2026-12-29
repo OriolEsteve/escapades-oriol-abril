@@ -226,27 +226,6 @@ function ReservesPort() {
   </Card>;
 }
 
-function PortAccommodation() {
-  return <div className="content-panel" key="port-Allotjament">
-    <div className="intro-row"><div><div className="eyebrow">Estada a Port Stephens</div><h2 className="panel-title">Un lloc per fer base</h2></div><span className="badge">Seleccionat / reservat</span></div>
-    <div className="content-grid">
-      <Card title="Port Stephens Motel" icon={<Moon size={16} />}>
-        <p style={{ fontSize: 13, lineHeight: 1.6, color: '#657267', margin: '0 0 15px' }}>Allotjament seleccionat i reservat, tal com s’ha compartit. No s’hi afegeixen adreça ni detalls de reserva que no consten.</p>
-        <div className="detail-list"><Detail label="Allotjament" value="Port Stephens Motel" testId="text-port-motel" /><Detail label="Estat" value="Seleccionat i reservat" /></div>
-        <MapLink label="Port Stephens Motel · mapa" href={mapsSearch('Port Stephens Motel, Port Stephens, NSW')} />
-      </Card>
-      <ReservesPort />
-    </div>
-  </div>;
-}
-function ReservesPort() {
-  return <Card title="Reserves i pendents" icon={<Compass size={16} />}>
-    <div className="detail-list">
-      <Detail label="Allotjament" value="Port Stephens Motel · reservat" testId="text-port-booking-status" />
-      <Detail label="Transport d’anada i tornada" value="Per confirmar" testId="text-port-transport-status" />
-    </div>
-  </Card>;
-}
 type PortEntry = { n: string; title: string; body: string; link: [string, string] };
 const PORT_DAY1: PortEntry[] = [
   { n: '01', title: 'Tomaree Head Summit Walk', body: 'Prioritat del viatge. Proposta per començar el dia amb la caminada; confirmeu condicions abans de sortir.', link: ['Tomaree Head Summit Walk', mapsSearch('Tomaree Head Summit Walk, NSW')] },
