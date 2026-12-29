@@ -65,6 +65,7 @@
   overflow: hidden;
 }
 .masthead::after {
+  display: none;
   content: '';
   position: absolute;
   width: 540px;
@@ -91,7 +92,7 @@
 .masthead-copy { min-width:0; flex:1; }
 .masthead-intro { max-width:470px; color:#d5ddcb; font-size:14px; line-height:1.55; margin:0 0 8px; }
 .updated { font-family:var(--app-font-mono); color:#d5ddcb; font-size:10px; font-style:italic; letter-spacing:.06em; margin:0; white-space:nowrap; }
-.masthead-couple { display:block; width:clamp(145px,19vw,205px); height:132px; object-fit:contain; object-position:center; border-radius:0; opacity:1; mix-blend-mode:normal; flex:none; position:relative; z-index:3; }
+.masthead-couple { display:block; width:clamp(245px,29vw,320px); height:190px; object-fit:contain; object-position:center; border-radius:0; opacity:1; mix-blend-mode:screen; flex:none; position:relative; z-index:3; }
 .trip-switcher {
   display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 0;
   position: relative; z-index: 2;
@@ -207,7 +208,7 @@
   .masthead-copy { flex:1 1 58%; }
   .masthead-intro { font-size:12px; max-width:340px; margin-bottom:8px; }
   .updated { font-size:8px; white-space:normal; }
-  .masthead-couple { width:34%; max-width:125px; height:105px; object-fit:contain; border-radius:0; }
+  .masthead-couple { width:38%; max-width:145px; height:112px; object-fit:contain; border-radius:0; }
   .trip-switcher { padding-top:17px; gap:5px; }
   .trip-tab { min-width: 134px; padding:11px 13px 12px; font-size:12px; }
   .trip-heading { display:block; padding:22px 0 17px; }
