@@ -93,8 +93,10 @@
 .masthead-intro { max-width:470px; color:#d5ddcb; font-size:14px; line-height:1.55; margin:0 0 8px; }
 .updated { font-family:var(--app-font-mono); color:#d5ddcb; font-size:10px; font-style:italic; letter-spacing:.06em; margin:0; white-space:nowrap; }
 /* Tres peces WebP formen una única il·lustració contínua, sense cap requadre. */
-.masthead-couple { position:absolute; top:0; bottom:0; right:max(18px, calc((100vw - 1120px) / 2)); display:flex; flex-wrap:nowrap; align-items:stretch; width:max-content; max-width:58vw; overflow:hidden; z-index:1; pointer-events:none; background:#264e40; }
+.masthead-couple { position:absolute; top:0; bottom:0; right:max(18px, calc((100vw - 1120px) / 2 - 72px)); display:flex; flex-wrap:nowrap; align-items:stretch; width:max-content; max-width:58vw; overflow:hidden; z-index:1; pointer-events:none; background:#264e40; }
 .masthead-couple img { display:block; flex:0 0 auto; height:100%; width:auto; max-width:none; object-fit:fill; border:0; border-radius:0; margin:0; padding:0; }
+/* Suavitza la part inferior dreta de la il·lustració perquè qualsevol artefacte es fongui amb el fons. */
+.masthead-couple::after { content:''; position:absolute; right:0; bottom:0; width:34%; height:42%; background:radial-gradient(ellipse at 12% 8%, rgba(38,78,64,0) 0%, rgba(38,78,64,.16) 38%, rgba(38,78,64,.72) 72%, #264e40 100%); pointer-events:none; z-index:2; }
 .trip-switcher {
   display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 0;
   position: relative; z-index: 2;
