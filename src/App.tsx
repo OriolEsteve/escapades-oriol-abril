@@ -37,8 +37,8 @@ function RealRouteMap({ places, center, zoom = 12 }: { places: MapPlace[]; cente
   useEffect(() => {
     if (!mapElement.current) return;
     const map = L.map(mapElement.current, { scrollWheelZoom: false }).setView(center, zoom);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO', subdomains: 'abcd', maxZoom: 19
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>', subdomains: ['a', 'b', 'c'], maxZoom: 19
     }).addTo(map);
     const points = places.map((place, index) => {
       L.circleMarker([place.lat, place.lng], { radius: 7, color: '#f8f5e9', weight: 3, fillColor: index === 0 ? '#b48250' : '#426b50', fillOpacity: 1 })
