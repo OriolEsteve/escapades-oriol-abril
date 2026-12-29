@@ -375,7 +375,7 @@ function App() {
             <p className="masthead-intro">Un petit quadern per tenir a mà els llocs, els trajectes i les idees d’aquests viatges.</p>
             <div className="updated" data-testid="text-last-updated">{UPDATED}</div>
           </div>
-          <img className="masthead-couple" src={`${import.meta.env.BASE_URL}couple-hero.jpg`} alt="Il·lustració d’Oriol i Abril en verd sàlvia clar" />
+          <img className="masthead-couple" src="/escapades-oriol-abril/couple-hero.jpg" alt="Il·lustració d’Oriol i Abril en verd sàlvia clar" />
         </div>
         <div className="trip-switcher" role="tablist" aria-label="Tria un viatge">
           {TRIPS.map(trip => <button key={trip.id} className="trip-tab" type="button" role="tab" id={`trip-tab-${trip.id}`} aria-controls="trip-panel" aria-selected={tripId === trip.id} data-testid={`tab-trip-${trip.id}`} onClick={() => selectTrip(trip.id)}>
