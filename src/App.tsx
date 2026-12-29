@@ -8,9 +8,9 @@ type Section = 'Allotjament' | 'Transport' | 'Itinerari' | 'Activitats';
 const UPDATED = 'Actualitzat a 29 de desembre de 2026';
 const SECTIONS: Section[] = ['Allotjament', 'Transport', 'Itinerari', 'Activitats'];
 const TRIPS: { id: TripId; name: string; eyebrow: string; subtitle: string; state: string }[] = [
-  { id: 'jervis', name: 'Jervis Bay', eyebrow: 'Austràlia · escapada curta', subtitle: '1–2 de gener de 2027 · Jervis Bay · Oriol i Abril', state: 'Dues jornades · una nit' },
-  { id: 'port', name: 'Port Stephens', eyebrow: 'Austràlia · cap de setmana', subtitle: '22–23 de gener de 2027 · Port Stephens · Oriol, Abril i Laia', state: 'Dues jornades' },
-  { id: 'phuket', name: 'Phuket', eyebrow: 'Tailàndia · viatge llarg', subtitle: '17 de febrer–1 de març de 2027 · Phuket, Tailàndia · Oriol i Abril', state: 'Idea per planificar' },
+  { id: 'jervis', name: 'Jervis Bay', eyebrow: 'Austràlia · escapada curta', subtitle: '1–2 de gener de 2027 · Jervis Bay · Abril i Oriol', state: 'Dues jornades · una nit' },
+  { id: 'port', name: 'Port Stephens', eyebrow: 'Austràlia · cap de setmana', subtitle: '22–23 de gener de 2027 · Port Stephens · Abril, Oriol i Laia', state: 'Dues jornades' },
+  { id: 'phuket', name: 'Phuket', eyebrow: 'Tailàndia · viatge llarg', subtitle: '17 de febrer–1 de març de 2027 · Phuket, Tailàndia · Abril i Oriol', state: 'Idea per planificar' },
 ];
 
 function mapsSearch(place: string) {
@@ -433,13 +433,13 @@ function App() {
           <span className="brand-mark"><Compass size={19} strokeWidth={1.4} aria-hidden="true" /></span>
           <span className="brand-name">Quadern de ruta · família</span>
         </div>
-        <h1>Escapades<br />Oriol i Abril</h1>
+        <h1>Escapades<br />Abril i Oriol</h1>
         <div className="masthead-hero">
           <div className="masthead-copy">
             <p className="masthead-intro">Un petit quadern per tenir a mà els llocs, els trajectes i les idees d’aquests viatges.</p>
             <div className="updated" data-testid="text-last-updated">{UPDATED}</div>
           </div>
-          <div className="masthead-couple" role="img" aria-label="Il·lustració d’Oriol i Abril">
+          <div className="masthead-couple" role="img" aria-label="Il·lustració d’Abril i Oriol">
             <img src="/escapades-oriol-abril/Retrat gravat amb samarretes llises (1).png" alt="" decoding="async" />
           </div>
         </div>
@@ -461,7 +461,7 @@ function App() {
       <div id={`section-panel-${tripId}`} role="tabpanel" aria-labelledby={`section-tab-${tripId}-${section}`} data-testid={`panel-section-${tripId}-${section.toLowerCase()}`}>
         {contentFor(tripId, section)}
       </div>
-      <footer className="footer-note"><span className="footer-mark">Oriol + Abril</span><span>{UPDATED}</span></footer>
+      <footer className="footer-note"><span className="footer-mark">Abril + Oriol</span><span>{UPDATED}</span></footer>
     </main>
   </div>;
 }
