@@ -88,11 +88,11 @@
   font-family: var(--app-font-serif); font-weight: 500; letter-spacing: -.045em;
   font-size: clamp(38px, 6vw, 62px); line-height: .98; margin: 32px 0 14px; max-width: 760px;
 }
-.masthead-hero { display:flex; align-items:center; justify-content:space-between; gap:28px; position:relative; z-index:1; }
-.masthead-copy { min-width:0; flex:1; }
+.masthead-hero { display:block; position:static; z-index:auto; }
+.masthead-copy { position:relative; z-index:2; width:min(470px,54%); }
 .masthead-intro { max-width:470px; color:#d5ddcb; font-size:14px; line-height:1.55; margin:0 0 8px; }
 .updated { font-family:var(--app-font-mono); color:#d5ddcb; font-size:10px; font-style:italic; letter-spacing:.06em; margin:0; white-space:nowrap; }
-.masthead-couple { display:block; width:clamp(245px,29vw,320px); height:190px; object-fit:contain; object-position:center; border-radius:0; opacity:1; mix-blend-mode:screen; flex:none; position:relative; z-index:3; }
+.masthead-couple { display:block; position:absolute; top:0; right:max(18px, calc((100vw - 1120px) / 2)); height:360px; width:auto; max-width:44vw; object-fit:contain; object-position:center bottom; border:0; border-radius:0; opacity:1; mix-blend-mode:normal; z-index:1; pointer-events:none; }
 .trip-switcher {
   display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 0;
   position: relative; z-index: 2;
